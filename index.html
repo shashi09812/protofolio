@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Purella Shashi Vardhan | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1120;
+      --card:#111827;
+      --card2:#1f2937;
+      --text:#f3f4f6;
+      --muted:#9ca3af;
+      --accent:#3b82f6;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .light{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --card2:#f1f5f9;
+      --text:#0f172a;
+      --muted:#475569;
+      --accent:#2563eb;
+      --border:rgba(0,0,0,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s ease;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(11,17,32,0.7);
+      border-bottom:1px solid var(--border);
+    }
+
+    .light nav{
+      background:rgba(255,255,255,0.7);
+    }
+
+    .nav-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:1.2rem;
+      font-weight:700;
+      letter-spacing:-0.5px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      font-size:0.95rem;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--text);
+    }
+
+    .toggle-btn{
+      border:none;
+      background:var(--card);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      border:1px solid var(--border);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:80px 0;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(59,130,246,0.12);
+      color:var(--accent);
+      font-size:0.85rem;
+      font-weight:600;
+      margin-bottom:20px;
+      border:1px solid rgba(59,130,246,0.25);
+    }
+
+    h1{
+      font-size:4rem;
+      line-height:1.05;
+      letter-spacing:-2px;
+      margin-bottom:20px;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,var(--accent),#60a5fa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      max-width:700px;
+      line-height:1.8;
+      font-size:1.05rem;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 22px;
+      border-radius:14px;
+      font-weight:600;
+      transition:0.3s ease;
+      border:1px solid var(--border);
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      opacity:0.9;
+    }
+
+    .btn-secondary{
+      background:var(--card);
+    }
+
+    .btn-secondary:hover{
+      transform:translateY(-3px);
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      font-size:2.2rem;
+      margin-bottom:50px;
+      letter-spacing:-1px;
+    }
+
+    .grid{
+      display:grid;
+      gap:25px;
+    }
+
+    .skills-grid{
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:28px;
+      transition:0.35s ease;
+      box-shadow:var(--shadow);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .skill{
+      font-weight:600;
+      color:var(--text);
+    }
+
+    .muted{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .experience-grid,
+    .project-grid{
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    }
+
+    .card h3{
+      margin-bottom:12px;
+      font-size:1.2rem;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 12px;
+      background:rgba(59,130,246,0.12);
+      color:var(--accent);
+      border-radius:999px;
+      font-size:0.8rem;
+      margin-top:14px;
+    }
+
+    ul{
+      margin-top:15px;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    footer{
+      padding:50px 0;
+      border-top:1px solid var(--border);
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .contact{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      margin-top:25px;
+    }
+
+    .contact a{
+      background:var(--card);
+      padding:14px 18px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      transition:0.3s;
+    }
+
+    .contact a:hover{
+      transform:translateY(-3px);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all 0.8s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:2.7rem;
+      }
+
+      .nav-links{
+        gap:14px;
+        font-size:0.85rem;
+      }
+
+      .section-title{
+        font-size:1.8rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">Shashi Vardhan</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+
+        <button class="toggle-btn" onclick="toggleTheme()">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-content reveal">
+      <div>
+        <div class="badge">Data Analyst • Business Analyst</div>
+
+        <h1>
+          Hi, I'm <span class="gradient">Purella Shashi Vardhan</span>
+        </h1>
+
+        <p>
+          I am a Data Science undergraduate with strong skills in Python, SQL, Machine Learning, and Data Analytics, passionate about building data-driven solutions for real-world problems. I have hands-on experience in predictive analytics, fraud detection, and data visualization through projects and virtual internships. I enjoy leveraging AI and analytical thinking to create impactful and scalable solutions.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="mailto:shashivardhan7993@gmail.com" class="btn btn-primary">Contact Me</a>
+
+          <a href="https://github.com/shashi09812/shashi09812" target="_blank" class="btn btn-secondary">
+            GitHub
+          </a>
+
+          <a href="https://www.linkedin.com/in/purella-shashivardhan-8400b9252/" target="_blank" class="btn btn-secondary">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container reveal">
+      <h2 class="section-title">About</h2>
+
+      <div class="card">
+        <p class="muted">
+          Based in Hyderabad, India, I specialize in data analytics, business intelligence, and machine learning. My work focuses on transforming raw data into actionable insights through predictive analytics, dashboards, and AI-powered solutions. I am passionate about solving business challenges using modern data-driven technologies.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container reveal">
+      <h2 class="section-title">Skills</h2>
+
+      <div class="grid skills-grid">
+
+        <div class="card"><div class="skill">Python</div></div>
+        <div class="card"><div class="skill">SQL</div></div>
+        <div class="card"><div class="skill">Machine Learning</div></div>
+        <div class="card"><div class="skill">Data Analytics</div></div>
+        <div class="card"><div class="skill">Business Analytics</div></div>
+        <div class="card"><div class="skill">Tableau</div></div>
+        <div class="card"><div class="skill">Power BI</div></div>
+        <div class="card"><div class="skill">Data Visualization</div></div>
+        <div class="card"><div class="skill">Predictive Analytics</div></div>
+        <div class="card"><div class="skill">Fraud Detection</div></div>
+        <div class="card"><div class="skill">Artificial Intelligence</div></div>
+        <div class="card"><div class="skill">Business Insights</div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container reveal">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="grid experience-grid">
+
+        <div class="card">
+          <h3>Deloitte Virtual Experience Program</h3>
+          <p class="muted">
+            Data Analytics Virtual Internship
+          </p>
+
+          <ul>
+            <li>Built interactive Tableau dashboards for business reporting.</li>
+            <li>Analyzed customer and operational datasets to derive insights.</li>
+            <li>Worked on data-driven business decision-making workflows.</li>
+          </ul>
+
+          <div class="tag">Data Analytics</div>
+        </div>
+
+        <div class="card">
+          <h3>British Airways Virtual Experience Program</h3>
+          <p class="muted">
+            Business Analytics & Machine Learning
+          </p>
+
+          <ul>
+            <li>Developed predictive machine learning models for customer insights.</li>
+            <li>Performed data analysis for business optimization strategies.</li>
+            <li>Created analytical reports and visual dashboards.</li>
+          </ul>
+
+          <div class="tag">Machine Learning</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container reveal">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="grid project-grid">
+
+        <div class="card">
+          <h3>Fraud Detection System</h3>
+
+          <p class="muted">
+            Machine learning-based fraud detection solution focused on identifying suspicious activities using predictive analytics techniques.
+          </p>
+
+          <div class="tag">Python • ML</div>
+        </div>
+
+        <div class="card">
+          <h3>Customer Analytics Dashboard</h3>
+
+          <p class="muted">
+            Interactive Tableau and Power BI dashboards for visualizing customer trends, KPIs, and business performance insights.
+          </p>
+
+          <div class="tag">Tableau • Power BI</div>
+        </div>
+
+        <div class="card">
+          <h3>Predictive Analytics Model</h3>
+
+          <p class="muted">
+            Built predictive models using machine learning algorithms to improve forecasting and business intelligence capabilities.
+          </p>
+
+          <div class="tag">Data Science</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container reveal">
+      <h2 class="section-title">Education</h2>
+
+      <div class="card">
+        <h3>Bachelor of Technology (B.Tech) in Data Science</h3>
+
+        <p class="muted">
+          Malla Reddy College of Engineering • 2022 – 2026
+        </p>
+
+        <div class="tag">Data Science</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container reveal">
+      <h2 class="section-title">Get In Touch</h2>
+
+      <p class="muted">
+        Open to internships, collaborations, and data-driven opportunities.
+      </p>
+
+      <div class="contact">
+        <a href="mailto:shashivardhan7993@gmail.com">
+          Email
+        </a>
+
+        <a href="https://www.linkedin.com/in/purella-shashivardhan-8400b9252/" target="_blank">
+          LinkedIn
+        </a>
+
+        <a href="https://github.com/shashi09812/shashi09812" target="_blank">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Purella Shashi Vardhan. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+
+    function toggleTheme(){
+      document.body.classList.toggle("light");
+    }
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll(){
+      reveals.forEach((el)=>{
+        const windowHeight = window.innerHeight;
+        const revealTop = el.getBoundingClientRect().top;
+
+        if(revealTop < windowHeight - 100){
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+
+    revealOnScroll();
+
+  </script>
+
+</body>
+</html>
